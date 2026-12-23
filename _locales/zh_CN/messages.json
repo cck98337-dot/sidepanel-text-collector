@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "划词侧栏收集器 - 一键发送到 Obsidian",
+    "description": "Extension name displayed in Chrome Web Store and browser"
+  },
+  "extDescription": {
+    "message": "在右侧固定侧边栏，浏览网页划词即自动收集，支持本地/AI 自动排版并一键发送到 Obsidian。",
+    "description": "Short description displayed in Chrome Web Store"
+  },
+  "actionTitle": {
+    "message": "打开右侧收集窗口",
+    "description": "Toolbar button tooltip"
+  }
+}

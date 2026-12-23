@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>划词侧栏收集器</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="header">
+      <div class="header-top">
+        <div class="title-group">
+          <span class="status-dot" id="statusDot"></span>
+          <h1>划词收集箱</h1>
+          <span class="badge" id="countBadge">0</span>
+        </div>
+        <div class="header-right">
+          <label class="switch-label" title="开启后，在左侧网页选中文字即自动加入这里">
+            <span id="autoStatusText">自动收集</span>
+            <input type="checkbox" id="autoCollectToggle" checked />
+            <span class="switch-slider"></span>
+          </label>
+          <button class="settings-btn" id="openSettingsBtn" title="Obsidian 与 AI 排版设置" aria-label="设置">
+            ⚙
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="view-tabs">
+          <button class="tab-btn active" id="tabCards" data-view="cards">卡片</button>
+          <button class="tab-btn" id="tabMerged" data-view="merged">合并</button>
+          <button class="tab-btn" id="tabObsidian" data-view="obsidian">Obsidian</button>
+        </div>
+        <div class="search-wrap" id="searchWrap">
+          <input type="text" id="searchInput" placeholder="搜索已收集内容..." />
+        </div>
+      </div>
+
+      <div class="options-row">
+        <label class="checkbox-inline" title="仅当右侧窗口打开时才收集，关闭侧边栏时不影响正常浏览">
+          <input type="checkbox" id="onlyWhenOpenToggle" checked />
+          <span>仅打开侧栏时收集</span>
+        </label>
+        <label class="checkbox-inline" title="合并预览或导出时附带网页标题和链接">
+          <input type="checkbox" id="includeSourceToggle" />
+          <span>附带来源链接</span>
+        </label>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <!-- 卡片列表视图 -->
+      <div id="cardsView" class="cards-view">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">✂️</div>
+          <p class="empty-title">在左侧网页选中文字即可自动收集</p>
+          <p class="empty-desc">支持跨标签页持续收集，整理后可一键自动排版并发送到 Obsidian。</p>
+        </div>
+        <div id="itemsList" class="items-list"></div>
+      </div>
+
+      <!-- 合并汇总视图 -->
+      <div id="mergedView" class="merged-view hidden">
+        <div class="merged-hint">
+          默认连续拼接不换行 · 划词时按住 <kbd>Option</kbd>（Win 为 <kbd>Alt</kbd>）即可换行
+        </div>
+        <textarea id="mergedTextarea" class="merged-textarea" placeholder="暂无收集内容..."></textarea>
+      </div>
+
+      <!-- Obsidian 排版预览视图 -->
+      <div id="obsidianView" class="obsidian-view hidden">
+        <div class="obsidian-meta-bar">
+          <div class="obsidian-path-row">
+            <span class="path-prefix" id="obsidianFolderBadge" title="保存目录">Inbox/划词收集/</span>
+            <input type="text" id="obsidianFileNameInput" class="filename-input" placeholder="笔记文件名..." />
+          </div>
+          <div class="obsidian-controls">
+            <select id="formatStyleSelect" class="style-select" title="选择本地自动排版风格">
+              <option value="grouped">按来源分组</option>
+              <option value="callout">Callout 卡片</option>
+              <option value="clean">极简清单</option>
+            </select>
+            <button class="btn btn-ai" id="aiFormatBtn" title="使用 AI 自动提炼摘要、分章节并排版">
+              ✨ AI 排版
+            </button>
+            <button class="btn btn-ghost hidden" id="resetLocalFormatBtn" title="恢复为本地规则排版">
+              恢复本地
+            </button>
+          </div>
+          <div class="obsidian-status-hint" id="obsidianStatusHint">
+            本地规则已自动排版（含 YAML 属性与来源分组），可直接编辑后发送
+          </div>
+        </div>
+        <textarea id="obsidianTextarea" class="merged-textarea obsidian-textarea" placeholder="收集内容后，这里会自动生成 Obsidian Markdown 排版预览..."></textarea>
+      </div>
+    </main>
+
+    <!-- 底部操作栏 -->
+    <footer class="footer">
+      <button class="btn btn-obsidian" id="sendObsidianBtn" title="自动排版并一键发送到 Obsidian">
+        发送到 Obsidian
+      </button>
+      <button class="btn btn-secondary" id="copyAllBtn" title="复制当前视图内容">复制</button>
+      <button class="btn btn-secondary" id="exportMdBtn" title="导出为 .md 文件">导出</button>
+      <button class="btn btn-danger" id="clearAllBtn" title="清空已收集内容">清空</button>
+    </footer>
+
+    <!-- 设置抽屉 -->
+    <div id="settingsModal" class="settings-modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="settings-panel">
+        <div class="settings-header">
+          <h2 id="settingsTitle">Obsidian 与 AI 排版设置</h2>
+          <button class="icon-close-btn" id="closeSettingsBtn" aria-label="关闭">✕</button>
+        </div>
+
+        <div class="settings-body">
+          <section class="settings-section">
+            <h3>Obsidian 仓库</h3>
+            <div class="form-field">
+              <label for="vaultNameInput">仓库名称（Vault Name）</label>
+              <input type="text" id="vaultNameInput" placeholder="留空则默认发送到当前打开的 Obsidian 仓库" />
+            </div>
+            <div class="form-field">
+              <label for="folderInput">保存目录</label>
+              <input type="text" id="folderInput" placeholder="例如：Inbox/划词收集（留空存根目录）" />
+            </div>
+            <div class="form-field">
+              <label for="fileNameTemplateInput">文件名模板</label>
+              <input type="text" id="fileNameTemplateInput" placeholder="网页摘录-{{date}}-{{time}}" />
+              <span class="field-hint">支持变量：<code>{{date}}</code> <code>{{time}}</code> <code>{{title}}</code></span>
+            </div>
+            <div class="form-field">
+              <label for="tagsInput">默认标签（逗号分隔）</label>
+              <input type="text" id="tagsInput" placeholder="网页摘录, Inbox" />
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="defaultStyleSelect">默认排版风格</label>
+                <select id="defaultStyleSelect">
+                  <option value="grouped">按来源分组</option>
+                  <option value="callout">Callout 卡片</option>
+                  <option value="clean">极简清单</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="writeModeSelect">写入模式</label>
+                <select id="writeModeSelect">
+                  <option value="new">新建笔记</option>
+                  <option value="append">追加到同名笔记</option>
+                </select>
+              </div>
+            </div>
+            <label class="checkbox-inline settings-checkbox">
+              <input type="checkbox" id="clearAfterSendToggle" />
+              <span>发送到 Obsidian 后自动清空收集箱</span>
+            </label>
+          </section>
+
+          <section class="settings-section">
+            <h3>AI 智能排版（可选 · OpenAI 兼容）</h3>
+            <div class="form-field">
+              <label for="aiProviderSelect">服务商预设</label>
+              <select id="aiProviderSelect">
+                <option value="deepseek">DeepSeek</option>
+                <option value="openai">OpenAI</option>
+                <option value="custom">自定义兼容接口</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="aiBaseUrlInput">API Base URL</label>
+              <input type="url" id="aiBaseUrlInput" placeholder="https://api.deepseek.com/v1" />
+            </div>
+            <div class="form-field">
+              <label for="aiApiKeyInput">API Key（仅保存在本机浏览器）</label>
+              <input type="password" id="aiApiKeyInput" placeholder="sk-..." autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="aiModelInput">模型名称</label>
+              <input type="text" id="aiModelInput" placeholder="deepseek-chat" />
+            </div>
+            <div class="form-field">
+              <label for="aiCustomPromptInput">额外排版要求（可选）</label>
+              <textarea id="aiCustomPromptInput" rows="2" placeholder="例如：使用中文总结，每个章节末尾增加待办事项..."></textarea>
+              <span class="field-hint">隐私说明：所有摘录与 API Key 仅存本机；仅在点击「AI 排版」时将当前摘录直连发送至您配置的接口。</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="settings-footer">
+          <button class="btn btn-secondary" id="cancelSettingsBtn">取消</button>
+          <button class="btn btn-primary" id="saveSettingsBtn">保存设置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 轻提示 -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="obsidian.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

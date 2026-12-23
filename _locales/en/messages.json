@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Side Panel Text Collector for Obsidian",
+    "description": "Extension name displayed in Chrome Web Store and browser"
+  },
+  "extDescription": {
+    "message": "Pin a side panel to auto-collect selected text across tabs, format with local rules or AI, and send to Obsidian in one click.",
+    "description": "Short description displayed in Chrome Web Store"
+  },
+  "actionTitle": {
+    "message": "Open Side Panel Collector",
+    "description": "Toolbar button tooltip"
+  }
+}

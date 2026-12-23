@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 / Privacy Policy — 划词侧栏收集器</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #6d28d9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #a78bfa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    h1 { margin-top: 0; font-size: 24px; }
+    h2 { margin-top: 28px; font-size: 18px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { margin-top: 20px; font-size: 15px; }
+    p, li { color: var(--text); font-size: 14px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    code {
+      background: rgba(124, 58, 237, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+    @media (max-width: 600px) {
+      .container { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>隐私政策 / Privacy Policy</h1>
+    <p class="meta">
+      适用扩展 / Extension: <strong>划词侧栏收集器 - 一键发送到 Obsidian (Side Panel Text Collector for Obsidian)</strong><br />
+      最后更新 / Last Updated: 2026-12-23
+    </p>
+
+    <h2>中文版</h2>
+    <h3>1. 概述</h3>
+    <p>「划词侧栏收集器」是一款本地优先的浏览器效率扩展。<strong>开发者不运营任何后台服务器，不会收集、上传、存储或出售您的个人身份信息或浏览历史。</strong></p>
+
+    <h3>2. 本地数据存储</h3>
+    <p>仅当您开启「自动收集」并在网页中主动选中文本时，扩展会在浏览器本地（<code>chrome.storage.local</code>）保存：</p>
+    <ul>
+      <li>您划选的网页文本片段；</li>
+      <li>对应的网页标题、链接与收集时间（用于来源标注和 Obsidian 排版）；</li>
+      <li>您的偏好设置（Obsidian 保存路径、文件名模板及可选的 AI API 配置）。</li>
+    </ul>
+    <p>您可以随时在侧边栏中删除单条记录或一键清空，卸载扩展即可彻底删除所有本地数据。</p>
+
+    <h3>3. 可选的 AI 智能排版（自带 API Key）</h3>
+    <p>默认情况下，本扩展使用<strong>完全离线的本地规则</strong>生成 Markdown 排版，不产生任何外部网络请求。</p>
+    <p>仅当您主动在设置中填写第三方 AI API Key（如 DeepSeek、OpenAI 或自定义 OpenAI 兼容接口）并点击「AI 排版」时，浏览器才会将当前摘录直连发送至您指定的 API 地址，用于返回排版结果。您的 API Key 仅保存于本机浏览器，不会传输给开发者。</p>
+
+    <h3>4. 发送到 Obsidian</h3>
+    <p>点击「发送到 Obsidian」仅调用本机协议（<code>obsidian://new</code>）将 Markdown 文本交给您电脑上的 Obsidian 客户端，全程不经过外部服务器。</p>
+
+    <h3>5. 联系我们</h3>
+    <p>如有隐私相关疑问，请联系：<code>YOUR_EMAIL@example.com</code>（发布前请替换为您的真实邮箱）。</p>
+
+    <hr />
+
+    <h2>English Version</h2>
+    <h3>1. Overview</h3>
+    <p><strong>Side Panel Text Collector for Obsidian</strong> is a local-first browser productivity extension. <strong>The developer operates no backend servers and does not collect, store, sell, or share your personal data or browsing history.</strong></p>
+
+    <h3>2. Local Storage</h3>
+    <p>Only when auto-collection is enabled and you actively highlight text on a webpage, the extension stores the following locally in <code>chrome.storage.local</code>:</p>
+    <ul>
+      <li>Text snippets you explicitly select;</li>
+      <li>Source webpage title, URL, and timestamp for citation and Markdown formatting;</li>
+      <li>Your settings (Obsidian vault/folder templates and optional AI API configuration).</li>
+    </ul>
+    <p>You may delete individual clips or clear everything at any time. Uninstalling the extension removes all local data.</p>
+
+    <h3>3. Optional AI Formatting (BYOK)</h3>
+    <p>By default, all Markdown formatting runs 100% locally with zero network calls. Only when you voluntarily enter your own API Key (e.g., DeepSeek, OpenAI, or a custom OpenAI-compatible endpoint) and click "AI Format" does your browser send the current snippets directly to your chosen API endpoint. Your API Key stays on your device and is never sent to the developer.</p>
+
+    <h3>4. Local Obsidian Integration</h3>
+    <p>Sending notes to Obsidian uses the local <code>obsidian://new</code> protocol directly on your device without sending data to any remote server.</p>
+
+    <h3>5. Contact</h3>
+    <p>Questions about this policy? Contact: <code>YOUR_EMAIL@example.com</code> (replace before publishing).</p>
+  </main>
+</body>
+</html>
