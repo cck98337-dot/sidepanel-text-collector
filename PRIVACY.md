@@ -34,8 +34,8 @@
 
 ### 6. 联系我们
 如果您对本隐私政策有任何疑问，请通过以下方式联系开发者：
-- 邮箱：`YOUR_EMAIL@example.com`（上架前请替换为您的真实联系邮箱）
-- 支持主页：`https://github.com/YOUR_USERNAME/sidepanel-text-collector`（上架前请替换为您的支持页面或仓库链接）
+- 邮箱：`yysfwls@gmail.com`（上架前请替换为您的真实联系邮箱）
+- 支持主页：`https://joxhyoer.netlify.app/skills/sidepanel-collector/`（上架前请替换为您的支持页面或仓库链接）
 
 ---
 
